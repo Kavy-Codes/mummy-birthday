@@ -83,7 +83,6 @@ function CakeArt({ out, onBlow }) {
       {/* middle tier */}
       <path d="M120 218 Q310 202 500 218 L500 282 Q500 292 490 292 H130 Q120 292 120 282 Z" fill="url(#tierMid)" stroke="#C9A896" strokeOpacity="0.32" />
       <path d="M120 218 Q310 202 500 218" fill="none" stroke="#D6B98A" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
-      <text x="310" y="270" textAnchor="middle" className="cake-art__text cake-art__text--mid">मम्मी · 29 Nov</text>
 
       {/* top tier */}
       <path d="M180 150 Q310 137 440 150 L440 208 Q440 218 430 218 H190 Q180 218 180 208 Z" fill="url(#tierTop)" stroke="#C9A896" strokeOpacity="0.3" />

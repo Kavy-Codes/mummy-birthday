@@ -484,7 +484,6 @@ img { display: block; max-width: 100%; }
 .cake-art { width: 100%; height: auto; display: block; }
 .cake-art__text { font-family: var(--dev); fill: #8C6763; }
 .cake-art__text--bottom { font-size: 21px; }
-.cake-art__text--mid { font-size: 16px; fill: #A5807B; }
 .cake-art__text--top { font-size: 14px; fill: #A5807B; }
 
 .cake-candle {
