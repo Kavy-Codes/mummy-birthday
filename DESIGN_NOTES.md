@@ -18,7 +18,7 @@ directly from the source sites instead.
 - **Consistency:** every section uses the same eyebrow → title → body order and
   the same reveal timing. No section gets its own visual dialect.
 - **KISS:** four short stops only. No long essay, no fabricated memory, no
-  extra controls. Hindi first, with Maa / माँ / Mummy used
+  extra controls. Hindi and English together, with Mummy used
   naturally across the page.
 - **Proximity:** each heading sits close to its own content; generous space
   separates groups. Touch targets stay ≥ 44px.

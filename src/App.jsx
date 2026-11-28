@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import confetti from 'canvas-confetti'
-import { hero, love, cake, letter, footer } from './data/content.js'
+import { dateCard, hero, love, cake, letter, footer } from './data/content.js'
 import CakeExperience from './components/CakeExperience.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -186,6 +186,34 @@ export default function App() {
         </section>
 
         <div className="soft-divider" aria-hidden="true"><span>✦</span></div>
+
+        <section className="date-section" id="date">
+          <div className="section__inner date-card reveal">
+            <p className="section-eyebrow">{dateCard.eyebrow}</p>
+            <div className="date-card__body">
+              <div className="date-card__calendar" role="img" aria-label="29 November 2026">
+                <div className="cal-head">
+                  <span>{dateCard.month}</span>
+                  <span>{dateCard.year}</span>
+                </div>
+                <div className="cal-week">
+                  {dateCard.weekdays.map((day, i) => <span key={i}>{day}</span>)}
+                </div>
+                <div className="cal-grid">
+                  {dateCard.days.map((day) => (
+                    <span key={day} className={day === dateCard.highlighted ? 'is-today' : ''}>{day}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="date-card__copy">
+                <span className="date-card__age">{dateCard.age}</span>
+                <h2 className="section-title">{dateCard.title}</h2>
+                <p className="section-sub">{dateCard.sub}</p>
+                <p className="section-english">{dateCard.note}</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section className="section love" id="love">
           <div className="section__inner">

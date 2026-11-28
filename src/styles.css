@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   माँ, a soft cinematic birthday note
+   Mummy, a soft cinematic birthday note
    One continuous warm palette. Rounded forms. Layered light.
    ───────────────────────────────────────────────────────────── */
 
@@ -251,6 +251,62 @@ img { display: block; max-width: 100%; }
 }
 .soft-divider span { font-size: 0.7rem; color: rgba(185, 131, 122, 0.7); }
 
+/* ── Date card ──────────────────────────────────────────────── */
+
+.date-section { position: relative; padding: 24px 24px 20px; }
+.date-card {
+  padding: 24px 22px;
+  border: 1px solid rgba(214, 185, 138, 0.45);
+  border-radius: 26px;
+  background: rgba(255, 253, 249, 0.72);
+  box-shadow: 0 20px 52px rgba(120, 80, 70, 0.07);
+}
+.date-card__body { display: grid; gap: 24px; align-items: center; }
+.date-card__calendar { max-width: 330px; width: 100%; margin: 0 auto; }
+.cal-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #8C6763;
+}
+.cal-week, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.cal-week { margin: 10px 0 6px; }
+.cal-week span { font-size: 0.6rem; letter-spacing: 0.1em; color: #A8908C; }
+.cal-grid span {
+  aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: #7C6260;
+}
+.cal-grid span.is-today {
+  background: linear-gradient(145deg, #C99A96, #B9837A);
+  color: #FFFBF6;
+  box-shadow: 0 6px 16px rgba(185, 131, 122, 0.28);
+  font-weight: 500;
+}
+.date-card__copy { text-align: center; }
+.date-card__age {
+  display: block;
+  font-family: var(--display);
+  font-size: 4rem;
+  line-height: 0.9;
+  color: #B9837A;
+}
+.date-card__copy .section-title { margin-top: 10px; font-size: clamp(1.7rem, 6.5vw, 2.4rem); }
+.date-card__copy .section-sub { margin-top: 8px; font-size: 0.92rem; }
+.date-card__copy .section-english { margin-top: 6px; font-size: 0.95rem !important; }
+
 /* ── Shared section type ────────────────────────────────────── */
 
 .section { position: relative; padding: 92px 24px; }
@@ -445,6 +501,10 @@ img { display: block; max-width: 100%; }
 /* ── Wider screens ──────────────────────────────────────────── */
 
 @media (min-width: 760px) {
+  .date-card { padding: 30px 36px; }
+  .date-card__body { grid-template-columns: 330px 1fr; gap: 56px; }
+  .date-card__copy { text-align: left; }
+  .date-card__age { font-size: 5.4rem; }
   .section { padding: 130px 32px; }
   .section__inner { max-width: 900px; }
   .hero { padding: 120px 44px 116px; }

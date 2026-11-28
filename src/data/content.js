@@ -1,24 +1,37 @@
 /*
  * Short, warm, bilingual.
- * हिंदी + English, with माँ / Maa / Mummy throughout.
+ * हिंदी + English. Mummy everywhere in the copy. The only माँ is the hero watermark.
  */
 
 export const site = {
-  momName: 'माँ',
+  momName: 'Mummy',
   fromName: 'Ishu',
   candles: 12,
+}
+
+export const dateCard = {
+  eyebrow: 'The day',
+  month: 'NOVEMBER',
+  year: '2026',
+  weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+  days: Array.from({ length: 30 }, (_, i) => i + 1),
+  highlighted: 29,
+  age: 49,
+  title: 'Mummy turns 49.',
+  sub: '29 November 2026',
+  note: 'A whole year of love, in one small square.',
 }
 
 export const hero = {
   kicker: 'For my Mummy · from Ishu',
   lineOne: 'जन्मदिन की',
   lineTwo: 'हार्दिक शुभकामनाएँ,',
-  accent: 'माँ',
-  sub: 'आज सब बातें आपकी, Maa.',
+  accent: 'Mummy',
+  sub: 'आज सब बातें आपकी, Mummy.',
   subEnglish: 'Today, the whole day is yours.',
   cta: 'केक की ओर चलें',
   ctaEnglish: 'Find the cake',
-  seal: ['माँ', 'Maa', 'Mummy'],
+  seal: ['Mummy', '49', '29 Nov'],
   surpriseHint: 'Tap the rose ✦',
   surprise: ['तुम मेरी सबसे बड़ी ताक़त हो।', 'You are my greatest strength.'],
 }
@@ -55,7 +68,7 @@ export const cake = {
     { label: 'Easy', value: 4 },
   ],
   remaining: 'candles still glowing',
-  onCake: 'Happy Birthday, Maa',
+  onCake: 'Happy Birthday, Mummy',
   wishTitle: 'Happy Birthday, Mummy!',
   wishLine: 'May every wish of yours come true.',
   wishEnglish: 'Here’s to a beautiful year ahead.',
@@ -67,7 +80,7 @@ export const letter = {
   heading: 'बस इतना कहना था।',
   english: 'Just this, from me to you.',
   lines: [
-    'Maa, I am proud of you. More than you will ever know.',
+    'Mummy, I am proud of you. More than you will ever know.',
     'Winning every battle you are fighting, quietly and with grace.',
     'जो आपने सिखाया, वो हर दिन साथ रहेगा।',
     'आज थोड़ा आराम कीजिए. बाकी सब हम संभाल लेंगे. आपसे बहुत प्यार है, Mummy.',
@@ -78,5 +91,5 @@ export const letter = {
 
 export const footer = {
   line: 'Made for Mummy, by Ishu.',
-  small: 'माँ के लिए, बहुत-बहुत बधाई।',
+  small: 'Mummy के लिए, बहुत-बहुत बधाई।',
 }
