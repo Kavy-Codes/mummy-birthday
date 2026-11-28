@@ -20,12 +20,15 @@ All visible copy lives in `src/data/content.js`:
 ```bash
 cd ~/Projects/mom
 npm run dev
-npm run build   # output in dist/
+npm run build   # output in docs/
 npm run preview
 ```
 
-Dependencies are installed locally. Deploy `dist/` to any static host. Use HTTPS
-if you want the microphone option on phones.
+Live: https://kavy-codes.github.io/mummy-birthday/
+
+Dependencies are installed locally. The built site lives in `docs/`, which is
+also the GitHub Pages source. GitHub Pages is served over HTTPS, so the microphone
+option works on phones.
 
 ## Cake
 
