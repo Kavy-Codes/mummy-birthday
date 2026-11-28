@@ -47,6 +47,20 @@ export const love = {
   ],
 }
 
+export const gallery = {
+  eyebrow: 'A few frames',
+  heading: 'कुछ पल, सिर्फ़ आपके।',
+  english: 'Little moments of you, just being you.',
+  hint: 'swipe to see more →',
+  photos: [
+    { src: './photos/smiling.webp', alt: 'Mummy resting in a quiet moment', label: 'a quiet moment' },
+    { src: './photos/holdingishikahand.webp', alt: 'Mummy holding Ishu’s hand', label: 'held close' },
+    { src: './photos/sittingwhilesunraysstrikeherface.webp', alt: 'Mummy sitting in sunlight on a swing', label: 'in the light' },
+    { src: './photos/backaestheticshot-nearplants.webp', alt: 'Mummy standing among palm leaves', label: 'among the greens' },
+    { src: './photos/sittingwithoceainbg.webp', alt: 'Mummy sitting by the sea', label: 'by the water' },
+  ],
+}
+
 export const cake = {
   eyebrow: 'The candles',
   heading: 'Make a wish, Mummy.',
@@ -82,8 +96,8 @@ export const letter = {
   lines: [
     'Mummy, I am proud of you. More than you will ever know.',
     'Winning every battle you are fighting, quietly and with grace.',
+    'This day is to celebrate you, your existence, your journey, your courage and strength!',
     'जो आपने सिखाया, वो हर दिन साथ रहेगा।',
-    'आज थोड़ा आराम कीजिए. बाकी सब हम संभाल लेंगे. आपसे बहुत प्यार है, Mummy.',
   ],
   signature: 'प्यार से,',
   signOff: 'Ishu',

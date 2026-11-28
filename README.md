@@ -4,8 +4,11 @@ A short, bilingual birthday page for Ishika's mother. Hindi and English sit side
 by side; the cake interaction is fully English. Built at `~/Projects/mom/`, so the
 original Ishika project in `~/Documents/FORHERBDAY/` is untouched.
 
-Four short stops only: the cover, three things from the heart, the cake, and a
-small letter. No long essay and no invented memories.
+Six short stops: the cover, the date card, three things from the heart, a swipeable
+photo gallery, the cake, and a small letter. No long essay and no invented memories.
+
+Photos are optimized WebP files in `public/photos/`. The original full-size JPEGs
+are kept in `raw-photos/` (gitignored) so the site stays fast and the originals stay safe.
 
 ## Edit before sending
 

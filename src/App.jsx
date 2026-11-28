@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import confetti from 'canvas-confetti'
 import { dateCard, hero, love, cake, letter, footer } from './data/content.js'
 import CakeExperience from './components/CakeExperience.jsx'
+import PhotoGallery from './components/PhotoGallery.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -233,6 +234,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <PhotoGallery />
 
         <CakeExperience />
 
