@@ -24,7 +24,8 @@ npm run build   # output in docs/
 npm run preview
 ```
 
-Live: https://kavy-codes.github.io/mummy-birthday/
+Live: http://ishus.home.kg/ (custom domain; GitHub also serves
+https://kavy-codes.github.io/mummy-birthday/)
 
 Dependencies are installed locally. The built site lives in `docs/`, which is
 also the GitHub Pages source. GitHub Pages is served over HTTPS, so the microphone
