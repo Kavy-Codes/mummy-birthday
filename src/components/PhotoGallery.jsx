@@ -1,9 +1,77 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gallery } from '../data/content.js'
 
 export default function PhotoGallery() {
   const [active, setActive] = useState(null)
+  const railRef = useRef(null)
   const photos = gallery.photos
+
+  // Auto-swipe with a resting beat between frames. Two identical sets let it
+  // wrap by exactly one set width, so the loop is seamless.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rail = railRef.current
+    if (!rail) return
+
+    let raf
+    let pausedUntil = 0
+    let idleUntil = performance.now() + 2400
+    let animation = null
+    const pause = () => {
+      pausedUntil = performance.now() + 5000
+      animation = null
+    }
+    const loopWidth = () => {
+      const first = rail.children[0]
+      const marker = rail.children[photos.length]
+      return marker && first ? marker.offsetLeft - first.offsetLeft : 0
+    }
+
+    const tick = (now) => {
+      const width = loopWidth()
+      const canMove = width > 0 && now > pausedUntil && now > idleUntil && !rail.matches(':hover')
+
+      if (canMove && !animation) {
+        const first = rail.children[0]
+        const next = rail.children[1]
+        animation = {
+          from: rail.scrollLeft,
+          to: rail.scrollLeft + (next.offsetLeft - first.offsetLeft),
+          start: now,
+          duration: 900,
+        }
+      }
+
+      if (animation) {
+        const t = Math.min(1, (now - animation.start) / animation.duration)
+        const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+        rail.scrollLeft = animation.from + (animation.to - animation.from) * eased
+        if (width > 0 && rail.scrollLeft >= width) rail.scrollLeft -= width
+        if (t >= 1) {
+          animation = null
+          idleUntil = now + 2600
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+
+    rail.addEventListener('pointerenter', pause)
+    rail.addEventListener('pointermove', pause)
+    rail.addEventListener('pointerdown', pause)
+    rail.addEventListener('wheel', pause, { passive: true })
+    rail.addEventListener('touchstart', pause, { passive: true })
+    rail.addEventListener('focusin', pause)
+    return () => {
+      cancelAnimationFrame(raf)
+      rail.removeEventListener('pointerenter', pause)
+      rail.removeEventListener('pointermove', pause)
+      rail.removeEventListener('pointerdown', pause)
+      rail.removeEventListener('wheel', pause)
+      rail.removeEventListener('touchstart', pause)
+      rail.removeEventListener('focusin', pause)
+    }
+  }, [photos.length])
 
   const step = (direction) => {
     setActive((index) => (index + direction + photos.length) % photos.length)
@@ -30,21 +98,24 @@ export default function PhotoGallery() {
           <p className="gallery-hint">{gallery.hint}</p>
         </header>
 
-        <div className="photo-rail">
-          {photos.map((photo, index) => (
-            <button
-              className="photo-card reveal"
-              key={photo.src}
-              type="button"
-              onClick={() => setActive(index)}
-              aria-label={`Open photo ${index + 1}: ${photo.alt}`}
-            >
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
-              <span className="photo-card__label">
-                {String(index + 1).padStart(2, '0')} <i>·</i> {photo.label}
-              </span>
-            </button>
-          ))}
+        <div className="photo-rail" ref={railRef}>
+          {[...photos, ...photos].map((photo, index) => {
+            const original = index % photos.length
+            return (
+              <button
+                className="photo-card reveal"
+                key={`${photo.src}-${index}`}
+                type="button"
+                onClick={() => setActive(original)}
+                aria-label={`Open photo ${original + 1}: ${photo.alt}`}
+              >
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <span className="photo-card__label">
+                  {String(original + 1).padStart(2, '0')} <i>·</i> {photo.label}
+                </span>
+              </button>
+            )
+          })}
         </div>
       </div>
 
