@@ -87,7 +87,6 @@ function CakeArt({ out, onBlow }) {
       {/* top tier */}
       <path d="M180 150 Q310 137 440 150 L440 208 Q440 218 430 218 H190 Q180 218 180 208 Z" fill="url(#tierTop)" stroke="#C9A896" strokeOpacity="0.3" />
       <path d="M180 150 Q310 137 440 150" fill="none" stroke="#D6B98A" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
-      <text x="310" y="198" textAnchor="middle" className="cake-art__text cake-art__text--top">प्यार</text>
 
       {/* candles, drawn last so no tier overlaps a flame */}
       {MID_X.map((x, i) => (
@@ -103,7 +102,7 @@ function CakeArt({ out, onBlow }) {
 
 export default function CakeExperience() {
   const [out, setOut] = useState(() => Array(TOTAL).fill(false))
-  const [sensitivity, setSensitivity] = useState(3)
+  const [sensitivity, setSensitivity] = useState(4)
   const [phase, setPhase] = useState('ready')
   const doneRef = useRef(false)
   const holdRef = useRef(null)
@@ -156,7 +155,7 @@ export default function CakeExperience() {
       if (event.type === 'keydown') event.preventDefault()
       extinguish()
       stopHold()
-      holdRef.current = window.setInterval(() => extinguish(), 320)
+      holdRef.current = window.setInterval(() => extinguish(), 240)
     },
     [extinguish, stopHold],
   )

@@ -118,8 +118,8 @@ export function useBlowDetection({ sensitivity = 3, onBlow }) {
         }
       } else {
         const levelIndex = Math.min(Math.max(sensitivityRef.current - 1, 0), 4)
-        const ratios = [2.2, 1.9, 1.7, 1.5, 1.35]
-        const offsets = [0.055, 0.036, 0.023, 0.014, 0.008]
+        const ratios = [1.8, 1.6, 1.45, 1.3, 1.2]
+        const offsets = [0.04, 0.028, 0.018, 0.011, 0.006]
         const trigger = baseline * ratios[levelIndex] + offsets[levelIndex]
         setThreshold(trigger)
 
@@ -130,8 +130,8 @@ export function useBlowDetection({ sensitivity = 3, onBlow }) {
         const now = performance.now()
         if (smoothed > trigger) {
           if (!aboveSince) aboveSince = now
-          // A real breath, not a noise spike: hold it for ~120ms.
-          if (now - aboveSince >= 120 && now - lastBlow >= 420) {
+          // A real breath, not a noise spike: hold it briefly.
+          if (now - aboveSince >= 80 && now - lastBlow >= 280) {
             lastBlow = now
             onBlowRef.current?.()
           }

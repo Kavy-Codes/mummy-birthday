@@ -80,6 +80,7 @@ export const cake = {
     { label: 'Hard', value: 2 },
     { label: 'Normal', value: 3 },
     { label: 'Easy', value: 4 },
+    { label: 'Very easy', value: 5 },
   ],
   remaining: 'candles still glowing',
   onCake: 'Happy Birthday, Mummy',

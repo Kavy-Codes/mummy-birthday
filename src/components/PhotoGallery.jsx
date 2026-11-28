@@ -15,12 +15,17 @@ export default function PhotoGallery() {
 
     let raf
     let pausedUntil = 0
-    let idleUntil = performance.now() + 2400
+    let idleUntil = performance.now() + 900
     let animation = null
+    let mouseOver = false
+
     const pause = () => {
-      pausedUntil = performance.now() + 5000
+      pausedUntil = performance.now() + 900
       animation = null
     }
+    const release = () => { pausedUntil = performance.now() + 500 }
+    const onEnter = (event) => { if (event.pointerType === 'mouse') mouseOver = true }
+    const onLeave = (event) => { if (event.pointerType === 'mouse') mouseOver = false }
     const loopWidth = () => {
       const first = rail.children[0]
       const marker = rail.children[photos.length]
@@ -29,7 +34,7 @@ export default function PhotoGallery() {
 
     const tick = (now) => {
       const width = loopWidth()
-      const canMove = width > 0 && now > pausedUntil && now > idleUntil && !rail.matches(':hover')
+      const canMove = width > 0 && now > pausedUntil && now > idleUntil && !mouseOver
 
       if (canMove && !animation) {
         const first = rail.children[0]
@@ -38,7 +43,7 @@ export default function PhotoGallery() {
           from: rail.scrollLeft,
           to: rail.scrollLeft + (next.offsetLeft - first.offsetLeft),
           start: now,
-          duration: 900,
+          duration: 750,
         }
       }
 
@@ -49,26 +54,32 @@ export default function PhotoGallery() {
         if (width > 0 && rail.scrollLeft >= width) rail.scrollLeft -= width
         if (t >= 1) {
           animation = null
-          idleUntil = now + 2600
+          idleUntil = now + 1100
         }
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
 
-    rail.addEventListener('pointerenter', pause)
+    rail.addEventListener('pointerenter', onEnter)
+    rail.addEventListener('pointerleave', onLeave)
     rail.addEventListener('pointermove', pause)
     rail.addEventListener('pointerdown', pause)
+    rail.addEventListener('pointerup', release)
+    rail.addEventListener('pointercancel', release)
+    rail.addEventListener('touchend', release, { passive: true })
     rail.addEventListener('wheel', pause, { passive: true })
-    rail.addEventListener('touchstart', pause, { passive: true })
     rail.addEventListener('focusin', pause)
     return () => {
       cancelAnimationFrame(raf)
-      rail.removeEventListener('pointerenter', pause)
+      rail.removeEventListener('pointerenter', onEnter)
+      rail.removeEventListener('pointerleave', onLeave)
       rail.removeEventListener('pointermove', pause)
       rail.removeEventListener('pointerdown', pause)
+      rail.removeEventListener('pointerup', release)
+      rail.removeEventListener('pointercancel', release)
+      rail.removeEventListener('touchend', release)
       rail.removeEventListener('wheel', pause)
-      rail.removeEventListener('touchstart', pause)
       rail.removeEventListener('focusin', pause)
     }
   }, [photos.length])
