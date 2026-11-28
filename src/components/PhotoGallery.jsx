@@ -103,7 +103,7 @@ export default function PhotoGallery() {
             const original = index % photos.length
             return (
               <button
-                className="photo-card reveal"
+                className={`photo-card reveal ${original === 2 ? 'photo-card--glow' : ''}`}
                 key={`${photo.src}-${index}`}
                 type="button"
                 onClick={() => setActive(original)}

@@ -1,10 +1,11 @@
 /*
  * Short, warm, bilingual.
- * हिंदी + English. Mummy everywhere in the copy. The only माँ is the hero watermark.
+ * हिंदी + English. मम्मी in the Hindi lines, Mummy in the English lines.
+ * The only माँ is the hero watermark.
  */
 
 export const site = {
-  momName: 'Mummy',
+  momName: 'मम्मी',
   fromName: 'Ishu',
   candles: 12,
 }
@@ -16,22 +17,22 @@ export const dateCard = {
   weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
   days: Array.from({ length: 30 }, (_, i) => i + 1),
   highlighted: 29,
-  age: 49,
-  title: 'Mummy turns 49.',
+  date: '29 Nov',
+  title: 'यह दिन सिर्फ़ आपका है।',
   sub: '29 November 2026',
   note: 'A whole year of love, in one small square.',
 }
 
 export const hero = {
-  kicker: 'For my Mummy · from Ishu',
+  kicker: 'मम्मी के लिए · इशू की ओर से',
   lineOne: 'जन्मदिन की',
   lineTwo: 'हार्दिक शुभकामनाएँ,',
-  accent: 'Mummy',
-  sub: 'आज सब बातें आपकी, Mummy.',
+  accent: 'मम्मी',
+  sub: 'आज सब बातें आपकी, मम्मी।',
   subEnglish: 'Today, the whole day is yours.',
   cta: 'केक की ओर चलें',
   ctaEnglish: 'Find the cake',
-  seal: ['Mummy', '49', '29 Nov'],
+  seal: ['मम्मी', '29', 'Nov'],
   surpriseHint: 'Tap the rose ✦',
   surprise: ['तुम मेरी सबसे बड़ी ताक़त हो।', 'You are my greatest strength.'],
 }
@@ -53,11 +54,11 @@ export const gallery = {
   english: 'Little moments of you, just being you.',
   hint: 'swipe to see more →',
   photos: [
-    { src: './photos/smiling.webp', alt: 'Mummy resting in a quiet moment', label: 'a quiet moment' },
+    { src: './photos/smiling.webp', alt: 'Mummy in a peaceful moment', label: 'peaceful laughter' },
     { src: './photos/holdingishikahand.webp', alt: 'Mummy holding Ishu’s hand', label: 'held close' },
-    { src: './photos/sittingwhilesunraysstrikeherface.webp', alt: 'Mummy sitting in sunlight on a swing', label: 'in the light' },
-    { src: './photos/backaestheticshot-nearplants.webp', alt: 'Mummy standing among palm leaves', label: 'among the greens' },
-    { src: './photos/sittingwithoceainbg.webp', alt: 'Mummy sitting by the sea', label: 'by the water' },
+    { src: './photos/sittingwhilesunraysstrikeherface.webp', alt: 'Mummy sitting in sunlight on a swing', label: 'swinging and glowing' },
+    { src: './photos/backaestheticshot-nearplants.webp', alt: 'Mummy standing among green palm leaves', label: 'admiring the beauty of yourself and nature' },
+    { src: './photos/sittingwithoceainbg.webp', alt: 'Mummy sitting by the sea', label: 'immersed in the seaside symphony' },
   ],
 }
 
@@ -105,5 +106,5 @@ export const letter = {
 
 export const footer = {
   line: 'Made for Mummy, by Ishu.',
-  small: 'Mummy के लिए, बहुत-बहुत बधाई।',
+  small: 'मम्मी के लिए, बहुत-बहुत बधाई।',
 }

@@ -207,7 +207,7 @@ export default function App() {
                 </div>
               </div>
               <div className="date-card__copy">
-                <span className="date-card__age">{dateCard.age}</span>
+                <span className="date-card__date">{dateCard.date}</span>
                 <h2 className="section-title">{dateCard.title}</h2>
                 <p className="section-sub">{dateCard.sub}</p>
                 <p className="section-english">{dateCard.note}</p>
