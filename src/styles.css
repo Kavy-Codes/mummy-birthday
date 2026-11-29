@@ -23,6 +23,8 @@
 html { scroll-behavior: auto; scroll-padding-top: 74px; -webkit-text-size-adjust: 100%; }
 section[id] { scroll-margin-top: 74px; }
 
+html, body { overflow-anchor: none; }
+
 body {
   margin: 0;
   background: var(--base);

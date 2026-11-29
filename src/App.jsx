@@ -13,16 +13,27 @@ gsap.registerPlugin(ScrollTrigger)
 function useTopOnLoad() {
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    const reset = () => window.scrollTo(0, 0)
-    reset()
-    const first = requestAnimationFrame(() => requestAnimationFrame(reset))
-    const timer = window.setTimeout(reset, 400)
-    window.addEventListener('pageshow', reset)
-    return () => {
-      cancelAnimationFrame(first)
-      window.clearTimeout(timer)
+
+    let locked = true
+    const reset = () => { if (locked) window.scrollTo(0, 0) }
+    const unlock = () => {
+      locked = false
+      window.clearInterval(interval)
+      window.clearTimeout(stop)
+      window.removeEventListener('wheel', unlock)
+      window.removeEventListener('touchstart', unlock)
+      window.removeEventListener('keydown', unlock)
       window.removeEventListener('pageshow', reset)
     }
+
+    const interval = window.setInterval(reset, 40)
+    const stop = window.setTimeout(unlock, 1800)
+    window.addEventListener('wheel', unlock, { once: true, passive: true })
+    window.addEventListener('touchstart', unlock, { once: true, passive: true })
+    window.addEventListener('keydown', unlock, { once: true })
+    window.addEventListener('pageshow', reset)
+
+    return unlock
   }, [])
 }
 
