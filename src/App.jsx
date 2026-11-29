@@ -21,16 +21,21 @@ function useTopOnLoad() {
       window.clearInterval(interval)
       window.clearTimeout(stop)
       window.removeEventListener('wheel', unlock)
-      window.removeEventListener('touchstart', unlock)
+      window.removeEventListener('touchmove', unlock)
       window.removeEventListener('keydown', unlock)
+      window.removeEventListener('click', unlockForAnchor)
       window.removeEventListener('pageshow', reset)
+    }
+    const unlockForAnchor = (event) => {
+      if (event.target.closest?.('a[href^="#"]')) unlock()
     }
 
     const interval = window.setInterval(reset, 40)
     const stop = window.setTimeout(unlock, 1800)
     window.addEventListener('wheel', unlock, { once: true, passive: true })
-    window.addEventListener('touchstart', unlock, { once: true, passive: true })
+    window.addEventListener('touchmove', unlock, { once: true, passive: true })
     window.addEventListener('keydown', unlock, { once: true })
+    window.addEventListener('click', unlockForAnchor)
     window.addEventListener('pageshow', reset)
 
     return unlock
