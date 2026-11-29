@@ -273,8 +273,7 @@ img { display: block; max-width: 100%; }
 .rose-note p:last-child { margin: 0; font-family: var(--display); font-style: italic; font-size: 0.9rem; color: #A87E7A; }
 .hero__scroll {
   position: absolute;
-  bottom: 20px; left: 50%;
-  transform: translateX(-50%);
+  bottom: 20px; left: 24px;
   margin: 0;
   font-family: var(--dev);
   font-size: 0.7rem;

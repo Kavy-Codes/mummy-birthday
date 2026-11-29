@@ -10,6 +10,16 @@ import BackgroundMusic from './components/BackgroundMusic.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
+function useTopOnLoad() {
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+    const reset = () => window.scrollTo(0, 0)
+    reset()
+    window.addEventListener('load', reset)
+    return () => window.removeEventListener('load', reset)
+  }, [])
+}
+
 function useSmoothScroll() {
   useEffect(() => {
     const lenis = new Lenis({
@@ -126,6 +136,7 @@ export default function App() {
   const [surprise, setSurprise] = useState(false)
   const [introDone, setIntroDone] = useState(false)
   const surpriseTimer = useRef(null)
+  useTopOnLoad()
   useSmoothScroll()
   useCinematicMotion()
 
