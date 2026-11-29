@@ -34,10 +34,10 @@ function useCinematicMotion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
       gsap.from('.hero-line > span', {
-        yPercent: 105, opacity: 0, duration: 1.4, stagger: 0.16, ease: 'power3.out',
+        yPercent: 105, opacity: 0, duration: 1.4, stagger: 0.16, delay: 0.9, ease: 'power3.out',
       })
       gsap.from('.hero-kicker, .hero-sub, .hero-sub-en, .hero-cta, .hero__seal, .hero__rose, .rose-hint', {
-        opacity: 0, y: 24, duration: 1.2, stagger: 0.1, delay: 0.45, ease: 'power2.out',
+        opacity: 0, y: 24, duration: 1.2, stagger: 0.1, delay: 1.3, ease: 'power2.out',
       })
       gsap.to('.hero__rose', {
         yPercent: 24, ease: 'none',
@@ -124,9 +124,19 @@ function FloatingDust() {
 
 export default function App() {
   const [surprise, setSurprise] = useState(false)
+  const [introDone, setIntroDone] = useState(false)
   const surpriseTimer = useRef(null)
   useSmoothScroll()
   useCinematicMotion()
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIntroDone(true)
+      return
+    }
+    const timer = window.setTimeout(() => setIntroDone(true), 2600)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   useEffect(() => () => window.clearTimeout(surpriseTimer.current), [])
 
@@ -151,6 +161,16 @@ export default function App() {
       <FloatingDust />
       <div className="grain" aria-hidden="true" />
       <BackgroundMusic />
+
+      {!introDone && (
+        <div className="intro" aria-hidden="true">
+          <div className="intro__inner">
+            <span className="intro__mark">मम्मी</span>
+            <span className="intro__rule" />
+            <span className="intro__text">जन्मदिन की हार्दिक शुभकामनाएँ</span>
+          </div>
+        </div>
+      )}
 
       <main>
         <section className={`hero ${surprise ? 'hero--surprise' : ''}`} id="top">
