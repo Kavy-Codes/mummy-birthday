@@ -62,6 +62,46 @@ img { display: block; max-width: 100%; }
 }
 .dust { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 
+/* ── Music ──────────────────────────────────────────────────── */
+
+.music-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid rgba(214, 185, 138, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(120, 80, 70, 0.12);
+  color: #8C6763;
+  font-family: var(--hand);
+  font-size: 0.95rem;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+}
+.music-toggle:hover { transform: translateY(-2px); background: rgba(255, 253, 249, 0.98); }
+.music-toggle__icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(201, 154, 150, 0.18);
+}
+.music-toggle.is-playing .music-toggle__icon {
+  background: linear-gradient(145deg, #C99A96, #B9837A);
+  color: #FFFBF6;
+  animation: musicPulse 2.6s ease-in-out infinite;
+}
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
 /* ── Hero ───────────────────────────────────────────────────── */
 
 .hero {
@@ -233,8 +273,7 @@ img { display: block; max-width: 100%; }
 .rose-note p:last-child { margin: 0; font-family: var(--display); font-style: italic; font-size: 0.9rem; color: #A87E7A; }
 .hero__scroll {
   position: absolute;
-  bottom: 20px; left: 50%;
-  transform: translateX(-50%);
+  bottom: 84px; left: 24px;
   margin: 0;
   font-family: var(--dev);
   font-size: 0.7rem;
@@ -616,7 +655,7 @@ img { display: block; max-width: 100%; }
   .hero__rose { right: 8vw; bottom: 60px; width: 214px; height: 214px; }
   .hero__row { display: flex; align-items: center; gap: 30px; }
   .hero__cta { margin-top: 0; }
-  .hero__scroll { bottom: 34px; }
+  .hero__scroll { bottom: 34px; left: 50%; transform: translateX(-50%); text-align: center; }
   .love-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .love-item { display: block; padding: 28px 24px; border-radius: 26px; }
   .love-item__no { display: block; margin-bottom: 14px; }
