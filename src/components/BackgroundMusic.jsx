@@ -8,16 +8,17 @@ export default function BackgroundMusic() {
     if (!audio) return
     audio.volume = 0.45
 
-    // Try immediately; if the browser blocks it, start on the first tap.
-    audio.play().catch(() => {})
-    const start = () => audio.play().catch(() => {})
-    document.addEventListener('pointerdown', start)
+    const attempt = () => audio.play().catch(() => {})
+    attempt()
+    audio.addEventListener('canplay', attempt)
+    window.addEventListener('load', attempt)
 
     return () => {
-      document.removeEventListener('pointerdown', start)
+      audio.removeEventListener('canplay', attempt)
+      window.removeEventListener('load', attempt)
       audio.pause()
     }
   }, [])
 
-  return <audio ref={audioRef} src="./bdayviolen.mp3" loop preload="auto" />
+  return <audio ref={audioRef} src="./bdayviolen.mp3" autoPlay loop preload="auto" />
 }
