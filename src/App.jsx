@@ -15,8 +15,14 @@ function useTopOnLoad() {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
     const reset = () => window.scrollTo(0, 0)
     reset()
-    window.addEventListener('load', reset)
-    return () => window.removeEventListener('load', reset)
+    const first = requestAnimationFrame(() => requestAnimationFrame(reset))
+    const timer = window.setTimeout(reset, 400)
+    window.addEventListener('pageshow', reset)
+    return () => {
+      cancelAnimationFrame(first)
+      window.clearTimeout(timer)
+      window.removeEventListener('pageshow', reset)
+    }
   }, [])
 }
 
